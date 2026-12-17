@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alba Pérez Durán · Desarrolladora full-stack junior</title>
+<meta name="description" content="Portfolio de Alba Pérez Durán, desarrolladora web full-stack junior. Apps web, PWA, PHP, React, Next.js y accesibilidad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8F4FD; --surface:#FFFFFF; --ink:#2B1F4D; --muted:#655B80;
+  --line:#E4DBF3; --violet:#7C5CBF; --violet-deep:#573C9E; --lav:#ECE4FA;
+  --pink:#FBE0EE; --mint:#DDF3EA; --peach:#FFE9D9;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.65}
+a{color:var(--violet-deep)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:.6rem 1rem;border-radius:6px;z-index:10}
+.skip:focus{left:8px}
+.sr{position:absolute;left:-9999px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0;gap:1rem;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:700;text-decoration:none;color:var(--ink)}
+nav ul{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+
+.hero{margin:1rem 0 3.5rem;padding:4rem 3rem;border-radius:28px;background:linear-gradient(135deg,var(--lav) 0%,var(--pink) 60%,var(--peach) 100%)}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:4rem;align-items:center;padding:3.5rem 4rem}
+.photo{position:relative;width:300px;height:300px}
+.photo::before{content:"";position:absolute;inset:0;transform:translate(18px,18px);border-radius:50%;background:var(--violet);opacity:.28}
+.avatar{position:relative;display:block;width:300px;height:300px;border-radius:50%;object-fit:cover;border:6px solid #fff}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,6.2vw,4.6rem);line-height:.95;letter-spacing:-.035em;margin:0 0 1.5rem;color:var(--ink)}
+.hero .role{font-family:var(--display);font-size:clamp(1.2rem,3vw,1.7rem);font-weight:600;color:var(--violet-deep);margin:0 0 1rem}
+.hero p.lead{max-width:34rem;font-size:1.2rem;margin:0 0 2rem;color:var(--ink)}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--violet-deep)}
+.btn.primary{background:var(--violet-deep);color:#fff}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink)}
+.btn.ghost{color:var(--violet-deep);background:rgba(255,255,255,.6)}
+.btn.ghost:hover{background:#fff}
+.status{display:inline-block;margin-top:2rem;padding:.35rem .9rem;background:#fff;color:var(--violet-deep);border-radius:999px;font-size:.95rem;font-weight:500}
+
+section{padding:3.5rem 0}
+h2{font-family:var(--display);font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;margin:0 0 .5rem;line-height:1.1}
+.sub{color:var(--muted);margin:0 0 2.5rem;max-width:38rem}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.proj.feat{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr}
+.proj.feat.rev{grid-template-columns:1fr 1.1fr}
+.proj.feat.rev .shot{order:2;border-right:0;border-left:1px solid var(--line)}
+.shot{background:var(--tint,var(--lav));border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+.proj.feat .shot{border-bottom:0;border-right:1px solid var(--line)}
+.bar{display:flex;gap:6px;padding:.6rem .8rem;background:#fff;border-bottom:1px solid var(--line)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.shot-body{height:380px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:1rem;text-align:center;font-family:var(--display);font-weight:700;color:var(--violet-deep);font-size:1.4rem}
+.shot-body img{width:100%;height:100%;object-fit:contain}
+.shot-body iframe{border:0;height:100%;width:100%;background:#fff}
+.shot-body iframe.mob{width:390px;max-width:100%;box-shadow:0 0 0 1px var(--line)}
+.ctrl{display:flex;align-items:center;gap:.5rem;padding:.6rem .8rem;background:#fff;border-top:1px solid var(--line);flex-wrap:wrap}
+.ctrl .sp{flex:1}
+.ctrl button{font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;background:#fff;color:var(--violet-deep);border:2px solid var(--violet-deep);border-radius:999px;padding:.3rem .9rem}
+.ctrl button:hover{background:var(--lav)}
+.ctrl .c-live{background:var(--violet-deep);color:#fff}
+.ctrl .c-live:hover{background:var(--ink);border-color:var(--ink)}
+.ctrl .c-prev,.ctrl .c-next{padding:.3rem .7rem}
+.ctrl [hidden]{display:none}
+.c-count{font-size:.9rem;color:var(--muted)}
+.info{padding:1.5rem 1.75rem;display:flex;flex-direction:column}
+.info h3{font-family:var(--display);font-size:1.5rem;margin:0 0 .25rem;line-height:1.2}
+.kind{color:var(--muted);font-size:.95rem;margin:0 0 .8rem}
+.info p{margin:0 0 1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:0 0 1.1rem}
+.tags li{background:var(--lav);color:var(--violet-deep);border-radius:999px;padding:.1rem .7rem;font-size:.88rem;font-weight:500}
+.links{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:auto;font-weight:600}
+.links a{display:inline-block;padding:.6rem 1.3rem;border-radius:999px;border:2px solid var(--violet-deep);color:var(--violet-deep);text-decoration:none;background:#fff}
+.links a:hover{background:var(--lav)}
+.links a:first-child{background:var(--violet-deep);color:#fff}
+.links a:first-child:hover{background:var(--ink);border-color:var(--ink)}
+
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem}
+.about p{margin:0 0 1rem;max-width:36rem}
+dl{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.5rem 1.75rem;align-self:start}
+dt{font-family:var(--display);font-weight:700;margin-top:1.1rem;color:var(--violet-deep)}
+dt:first-child{margin-top:0}
+dd{margin:.15rem 0 0;color:var(--muted)}
+.job{max-width:40rem;margin-top:2rem}
+.job h3{font-family:var(--display);margin:0;font-size:1.25rem}
+.job .meta{color:var(--muted);margin:.1rem 0 .75rem}
+.job ul{margin:0;padding-left:1.2rem}
+
+footer{margin:2rem 0 3rem;padding:3rem;border-radius:28px;background:linear-gradient(135deg,var(--pink),var(--lav))}
+.contact a{display:inline-block;margin:0 1.5rem .5rem 0;font-weight:600}
+.small{color:var(--muted);font-size:.9rem;margin:1.5rem 0 0}
+
+@media (max-width:780px){
+  .grid,.about{grid-template-columns:1fr}
+  .proj.feat,.proj.feat.rev{grid-template-columns:1fr}
+  .proj.feat .shot,.proj.feat.rev .shot{order:0;border-left:0;border-right:0;border-bottom:1px solid var(--line)}
+  .hero,footer{padding:2.5rem 1.5rem}
+  .hero{grid-template-columns:1fr;gap:2rem;justify-items:center;text-align:center}
+  .photo,.avatar{width:190px;height:190px}
+  .btns{justify-content:center}
+  .hero p.lead{margin-left:auto;margin-right:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#proyectos">Saltar al contenido</a>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">Alba Pérez Durán</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="photo"><img class="avatar" src="img/alba.jpg" width="300" height="300" alt="Foto de Alba Pérez Durán, de pelo oscuro y rizado, con camiseta blanca estampada"></div>
+      <div class="hero-text">
+      <p class="role">Desarrolladora full-stack junior</p>
+      <h1>Alba Pérez Durán</h1>
+      <p class="lead">Creo aplicaciones web que se entienden a la primera: accesibles, útiles y con el usuario en el centro. Vengo de la psicopedagogía y eso se nota en cómo diseño.</p>
+      <div class="btns">
+        <a class="btn primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn ghost" href="cv.pdf" download>Descargar CV</a>
+      </div>
+      <span class="status">Disponibilidad horaria y geográfica</span>
+      </div>
+    </div>
+
+    <section id="proyectos" aria-labelledby="t-proy" style="padding-top:0">
+      <h2 id="t-proy">Proyectos</h2>
+      <p class="sub">Apps que puedes abrir y probar ahora mismo.</p>
+      <div class="grid">
+
+        <article class="proj feat" style="--tint:var(--pink)">
+          <div class="shot" data-noembed data-name="Reads" data-alts="Reads, página principal de la app|Reads, estantería de libros|Reads, resumen anual (wrap up) con estadísticas en tarjetas de colores, como el autor del año y el día de la semana en que más libros terminas" data-demo="https://reads.ifree.page/Reads/public/instalar.php" data-shots="img/reads-1.png,img/reads-2.png,img/reads-3.png">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="shot-body">Reads</div>
+            <div class="ctrl"></div>
+          </div>
+          <div class="info">
+            <h3>Reads</h3>
+            <p class="kind">PWA de seguimiento de lecturas</p>
+            <p>Perfil, estantería, calendario, buscador y estadísticas. Se puede instalar y también existe como APK generado con PWABuilder.</p>
+            <ul class="tags" aria-label="Tecnologías"><li>JavaScript</li><li>PHP</li><li>MySQL</li><li>PWA</li></ul>
+            <div class="links">
+              <a href="https://reads.ifree.page/Reads/public/instalar.php" target="_blank" rel="noopener">Probar la app<span class="sr"> (se abre en otra pestaña)</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj feat rev" style="--tint:var(--mint)">
+          <div class="shot" data-name="Domu" data-alts="Domu, página principal con la lista de tareas del hogar|Domu, calendario compartido de diciembre de 2026|Domu, pestaña de gastos con formulario para añadir un gasto y gastos fijos mensuales" data-demo="https://casa-compartida-6a55c.web.app" data-shots="img/casa-compartida-1.png,img/casa-compartida-2.png,img/casa-compartida-3.png">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="shot-body">Domu</div>
+            <div class="ctrl"></div>
+          </div>
+          <div class="info">
+            <h3>Domu</h3>
+            <p class="kind">App web instalable (PWA) para organizar el hogar</p>
+            <p>Unidades familiares con invitación por enlace renovable, tareas recurrentes, lista de la compra, gastos con gráficas, calendario compartido, viajes con reparto de gastos y proyectos con presupuesto. Incluye un espacio personal privado.</p>
+            <ul class="tags" aria-label="Tecnologías"><li>React</li><li>Vite</li><li>Firebase Auth</li><li>Firestore</li><li>PWA</li></ul>
+            <div class="links"><a href="https://casa-compartida-6a55c.web.app" target="_blank" rel="noopener">Probar la app<span class="sr"> (se abre en otra pestaña)</span></a></div>
+          </div>
+        </article>
+
+        <article class="proj" style="--tint:var(--peach)">
+          <div class="shot" data-name="Gestor de proyectos" data-alts="Gestor de proyectos, página de inicio con la lista de proyectos|Gestor de proyectos, tablero de un proyecto" data-demo="https://proyecto-speed-paradigm.vercel.app" data-shots="img/gestor-proyectos-1.png,img/gestor-proyectos-2.png">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="shot-body">Gestor de proyectos</div>
+            <div class="ctrl"></div>
+          </div>
+          <div class="info">
+            <h3>Gestor de proyectos</h3>
+            <p class="kind">Calendario, tareas y tablón compartido</p>
+            <p>Tareas por usuario, comentarios y un tablón por proyecto. Lo desarrollé con un sistema de agentes de IA (Codex como orquestador, con subagentes de desarrollo y testing).</p>
+            <ul class="tags" aria-label="Tecnologías"><li>Next.js</li><li>Supabase</li><li>Vercel</li><li>IA aplicada</li></ul>
+            <div class="links"><a href="https://proyecto-speed-paradigm.vercel.app" target="_blank" rel="noopener">Probar la app<span class="sr"> (se abre en otra pestaña)</span></a></div>
+          </div>
+        </article>
+
+        <article class="proj" style="--tint:var(--lav)">
+          <div class="shot" data-noembed data-name="Gestor de reservas" data-alts="Gestor de reservas, página principal con el listado de todas las reservas|Gestor de reservas, formulario para añadir una nueva reserva" data-demo="https://reservas-albaperezduran.ifree.page" data-shots="img/reservas-1.png,img/reservas-2.png">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="shot-body">Gestor de reservas</div>
+            <div class="ctrl"></div>
+          </div>
+          <div class="info">
+            <h3>Gestor de reservas de alojamientos</h3>
+            <p class="kind">API en PHP y interfaz sin recargas</p>
+            <p>Listado con filtros combinables, detalle con historial de eventos, validación en cliente y servidor, y confirmación o cancelación de reservas. Con pruebas automáticas.</p>
+            <ul class="tags" aria-label="Tecnologías"><li>PHP 8.1</li><li>MySQL (PDO)</li><li>Twig</li><li>JavaScript</li><li>PHPUnit</li></ul>
+            <div class="links"><a href="https://reservas-albaperezduran.ifree.page" target="_blank" rel="noopener">Probar la app<span class="sr"> (se abre en otra pestaña)</span></a></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="sobre-mi" aria-labelledby="t-sobre">
+      <h2 id="t-sobre">Sobre mí</h2>
+      <p class="sub">De las aulas al código.</p>
+      <div class="about">
+        <div>
+          <p>Soy Técnico en Desarrollo de Aplicaciones Web y antes fui maestra y psicopedagoga durante siete años. Eso me enseñó a explicar cosas complejas con claridad y a pensar en personas distintas con necesidades distintas.</p>
+          <p>Hoy lo aplico al desarrollo: me importan la accesibilidad y la usabilidad tanto como que el código funcione. También trabajo con herramientas de IA (GitHub Copilot, Codex) para ir más rápido sin perder criterio.</p>
+          <div class="job">
+            <h3>Desarrolladora de aplicaciones web</h3>
+            <p class="meta">Zaitec, Granada · prácticas, 03/2026 – 06/2026</p>
+            <ul>
+              <li>Sistema de comunicación para una escuela de teatro: análisis, base de datos, wireframes, API, backend y frontend, con Agile/Scrum.</li>
+              <li>Plataforma de auditoría y accesibilidad web para pymes.</li>
+            </ul>
+          </div>
+        </div>
+        <dl>
+          <dt>Frontend</dt><dd>HTML5, CSS3, JavaScript, React, Next.js, PWA</dd>
+          <dt>Backend</dt><dd>PHP, MySQL (PDO), APIs, Twig, PHPUnit, Supabase, Firebase</dd>
+          <dt>Herramientas</dt><dd>Git y GitHub, VS Code, Figma, Vercel, Apache, FileZilla</dd>
+          <dt>Método</dt><dd>Agile y Scrum</dd>
+          <dt>Idiomas</dt><dd>Español nativo, inglés B2, portugués A2, lengua de signos española A2</dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <h2>Contacto</h2>
+    <p class="sub" style="margin-bottom:1.5rem">¿Tienes una vacante o un proyecto de desarrollo web en mente? Me encantará conocerlo.</p>
+    <div class="contact">
+      <a href="mailto:albaperezd20@gmail.com">albaperezd20@gmail.com</a>
+      <a href="tel:+34645398547">+34 645 39 85 47</a>
+      <a href="https://github.com/Albapz20" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/alba-p%C3%A9rez-dur%C3%A1n-5170861b3" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="small">© 2026 Alba Pérez Durán</p>
+  </footer>
+</div>
+<script>
+document.querySelectorAll('.shot').forEach(function(box){
+  var body=box.querySelector('.shot-body'),ctrl=box.querySelector('.ctrl');
+  var shots=(box.dataset.shots||'').split(',').filter(Boolean),demo=box.dataset.demo||'',name=box.dataset.name;
+  var hasDemo=false;
+  var alts=(box.dataset.alts||'').split('|');
+  var i=0,live=false,mobile=false;
+  ctrl.innerHTML='<button type="button" class="c-prev" aria-label="Captura anterior">&lsaquo;</button><span class="c-count" aria-live="polite"></span><button type="button" class="c-next" aria-label="Captura siguiente">&rsaquo;</button><span class="sp"></span><button type="button" class="c-dev" hidden></button>'+(hasDemo?'<button type="button" class="c-live">Probar aquí</button>':'');
+  var q=function(c){return ctrl.querySelector(c)};
+  function render(){
+    body.textContent='';
+    if(live){
+      var f=document.createElement('iframe');
+      f.src=demo;f.title='Vista previa de '+name;f.loading='lazy';
+      f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups');
+      if(mobile)f.className='mob';
+      body.appendChild(f);
+    }else if(shots.length){
+      var im=new Image();im.src=shots[i];im.alt=alts[i]||('Captura '+(i+1)+' de '+name);
+      im.onerror=function(){body.textContent=name};
+      body.appendChild(im);
+    }else body.textContent=name;
+    var multi=!live&&shots.length>1;
+    q('.c-prev').hidden=q('.c-next').hidden=q('.c-count').hidden=!multi;
+    q('.c-count').textContent=(i+1)+' / '+shots.length;
+    q('.c-dev').hidden=!live;
+    q('.c-dev').textContent=mobile?'Ver en escritorio':'Ver como móvil';
+    if(q('.c-live'))q('.c-live').textContent=live?'Volver a capturas':'Probar aquí';
+  }
+  q('.c-prev').onclick=function(){i=(i-1+shots.length)%shots.length;render()};
+  q('.c-next').onclick=function(){i=(i+1)%shots.length;render()};
+  q('.c-dev').onclick=function(){mobile=!mobile;render()};
+  if(q('.c-live'))q('.c-live').onclick=function(){live=!live;mobile=false;render()};
+  render();
+});
+</script>
+</body>
+</html>
